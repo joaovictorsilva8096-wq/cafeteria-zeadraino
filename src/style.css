@@ -1,0 +1,221 @@
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    line-height: 1.6;
+    background-color: #2e0b0b;
+    color: #333;
+}
+
+/* Cores Principais */
+:root {
+    --primary-color: #1d0b0bdc;
+    /* Marrom Café Escuro */
+    --secondary-color: #ffffff;
+    /* Marrom Mais Claro */
+    --accent-color: #382121;
+    /* Dourado/Amarelo */
+    --text-color: #4d2929;
+}
+
+/* ------------------ SEÇÕES GERAIS ------------------ */
+
+header {
+    background: var(--primary-color);
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Ajustes na classe .logo e na imagem */
+
+.logo {
+    /* Opcional: Remova o font-size se você não quiser fallback de texto */
+    /* font-size: 1.8em;  <-- Pode ser removido */
+    padding: 5px 0;
+    /* Pequeno padding para centralizar */
+    height: 60px;
+    /* Define uma altura máxima para o container */
+}
+
+.logo img {
+    /* Define a altura máxima para a imagem dentro do cabeçalho */
+    max-height: 100%;
+    /* Ocupa 100% da altura do container (.logo) */
+    width: auto;
+    /* Mantém a proporção da imagem (sem distorção) */
+    display: block;
+}
+
+/* Opcional: Se quiser que a logo seja um link para a página inicial */
+.logo a {
+    text-decoration: none;
+}
+
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: var(--secondary-color);
+    border-radius: 5px;
+}
+
+section {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3em;
+    color: white;
+    text-align: center;
+    margin-bottom: 40px;
+
+}
+
+h2 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: white;
+}
+
+.btn-cta,
+.btn-add,
+.finalizar-btn {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: whitesmoke;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-cta:hover,
+.btn-add:hover,
+.finalizar-btn:hover {
+    background-color: #7a4343;
+    transform: translateY(-2px);
+}
+
+footer {
+    background-color: #351d1dfd;
+    color: rgb(216, 216, 216);
+    padding: 20px 5%;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.redes-sociais a {
+    color: rgb(255, 255, 255);
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+/* ------------------ INDEX.HTML (PÁGINA INICIAL) ------------------ */
+
+.hero {
+    /* Mude para sua imagem real */
+    background: url('img/classificacao-do-cafe.webp') no-repeat center center/cover;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.hero-content h1 {
+    font-size: 4em;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.lista-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: rgb(0, 0, 0);
+}
+
+.produto-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.produto-card img {
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.preco {
+    display: block;
+    font-size: 1.5em;
+    color: var(--secondary-color);
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* ------------------ CHECKOUT.HTML (LAYOUT BÁSICO) ------------------ */
+
+.checkout-container {
+    max-width: 900px;
+    margin: 50px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 20px;
+    text-align: left;
+}
+
+.resumo-pedido,
+.formulario-checkout {
+    flex: 1;
+    min-width: 300px;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 768px) {
+    .checkout-container {
+        flex-direction: column;
+        padding: 20px 10px;
+    }
+}
